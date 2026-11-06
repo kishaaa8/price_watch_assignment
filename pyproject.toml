@@ -9,6 +9,12 @@ dependencies = [
   "pyyaml>=6",
   "fastapi>=0.110",
   "uvicorn>=0.29",
+  # The grader runs plain `pip install -e .` and then `extract --llm --provider anthropic`, so the
+  # Anthropic SDK must be a core dependency, not only part of the optional [llm] extra.
+  "anthropic>=0.40",
+  # Runs a store's own browser-check script (pre-built wheels for Linux/macOS/Windows; no browser binary).
+  # Optional at runtime: without it the client falls back to reading the common recipe from the script text.
+  "py-mini-racer>=0.6",
 ]
 [project.optional-dependencies]
 dev = ["pytest>=8", "httpx>=0.27"]

@@ -1,5 +1,11 @@
 # Alert rules evaluated by the watcher after every scan.
+# At most one alert per product per scan; below_median wins over drop_pct.
 rules:
   # Fire when a product's price drops by at least `pct` percent versus its previous observation.
   - type: drop_pct
     pct: 10
+  # Fire when the price is at least `pct` percent below the product's median daily closing
+  # price over the trailing `window_days` (needs 3+ priced days in the window).
+  - type: below_median
+    pct: 15
+    window_days: 30

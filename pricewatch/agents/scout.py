@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from ..http import Client
+from ..http import Client, RobotsDisallowed
 
 PRODUCT_PATH = {
     "corner": r"/stores/corner/p/[^/?#]+$",
@@ -23,7 +23,11 @@ PRODUCT_PATH = {
 
 def discover(client: Client, store: str, index_url: str) -> tuple[list[str], list[str]]:
     notes: list[str] = []
-    r = client.get(index_url)
+    try:
+        r = client.get(index_url)
+    except RobotsDisallowed:
+        notes.append("index disallowed by robots.txt")
+        return [], notes
     if r.status_code != 200:
         notes.append(f"index returned HTTP {r.status_code}")
         return [], notes
